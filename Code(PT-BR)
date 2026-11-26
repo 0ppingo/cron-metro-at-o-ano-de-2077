@@ -1,9 +1,17 @@
-python3 -c "exec('''import time,os,sys
+python3 -c "exec('''import time,os,ctypes
 from datetime import datetime as D,timedelta as TD
 
 if os.name=='nt':
- import ctypes
- ctypes.windll.kernel32.SetConsoleMode(ctypes.windll.kernel32.GetStdHandle(-11),7)
+ from ctypes import wintypes
+ k=ctypes.WinDLL('kernel32',use_last_error=True)
+ k.GetStdHandle.restype=wintypes.HANDLE
+ k.GetStdHandle.argtypes=[wintypes.DWORD]
+ k.GetConsoleMode.argtypes=[wintypes.HANDLE,ctypes.POINTER(wintypes.DWORD)]
+ k.SetConsoleMode.argtypes=[wintypes.HANDLE,wintypes.DWORD]
+ h=k.GetStdHandle(0xFFFFFFF5)
+ mode=wintypes.DWORD()
+ if h and k.GetConsoleMode(h,ctypes.byref(mode)):
+  k.SetConsoleMode(h,mode.value|0x0004)
 
 E=chr(27)
 R=chr(13)
@@ -26,5 +34,3 @@ try:
   print(E+'[3F'+E+'[J',end='')
 except KeyboardInterrupt:
  print(E+'[0m')''')"
-
-# No Windows, substitua "python3" por "python".
