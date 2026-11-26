@@ -1,0 +1,30 @@
+python3 -c "exec('''import time,os,sys
+from datetime import datetime as D,timedelta as TD
+
+if os.name=='nt':
+ import ctypes
+ ctypes.windll.kernel32.SetConsoleMode(ctypes.windll.kernel32.GetStdHandle(-11),7)
+
+E=chr(27)
+R=chr(13)
+T=D(2077,4,1)
+
+try:
+ while True:
+  print(E+'[1;36mCIDADE DOS SONHOS, RUMO A 2077'+E+'[0m')
+  while True:
+   r=(T-D.now())//TD(milliseconds=1)
+   if r<=0:break
+   h,r=divmod(r,3600000)
+   m,r=divmod(r,60000)
+   s,ms=divmod(r,1000)
+   print(R+E+'[1;30;103m '+f'{h:06d}:{m:02d}:{s:02d}:{ms:03d}'+' '+E+'[0m',end='',flush=True)
+   time.sleep(0.01)
+  print(R+E+'[1;30;103m 000000:00:00:000 '+E+'[0m')
+  print(E+'[1;31mAcorda, Samurai. Temos uma cidade pra queimar.'+E+'[0m')
+  time.sleep(4)
+  print(E+'[3F'+E+'[J',end='')
+except KeyboardInterrupt:
+ print(E+'[0m')''')"
+
+# No Windows, substitua "python3" por "python".
